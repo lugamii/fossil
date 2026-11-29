@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOSSIL - Forgotten Open-Source Software Implementation Lifecycle</title>
+    <meta name="title" content="FOSSIL - Forgotten Open-Source Software Implementation Lifecycle" />
+    <meta name="description" content="A new language doesn't automatically make an old project better." />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Discord uses this as the embed's side-bar color; in browsers the theme script swaps it
+         for the page background so the mobile browser bar matches the theme. -->
+    <meta name="theme-color" content="#b7410e" />
+
+    <!-- Link previews (Discord, Slack, Telegram, X, WhatsApp...).
+         og:url and og:image must be absolute URLs, so they include the domain. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FOSSIL" />
+    <meta property="og:url" content="https://fossil.im/" />
+    <meta property="og:title" content="FOSSIL - The Rewrite Hype Cycle" />
+    <meta property="og:description" content="A new language doesn't automatically make an old project better." />
+    <meta property="og:image" content="https://fossil.im/img/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="FOSSIL logo: a white bone on a rust-orange square" />
+    <!-- "summary" = small square thumbnail beside the text, rather than a big banner -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="FOSSIL - The Rewrite Hype Cycle" />
+    <meta name="twitter:description" content="A new language doesn't automatically make an old project better." />
+    <meta name="twitter:image" content="https://fossil.im/img/og-image.png" />
+    <link rel="canonical" href="https://fossil.im/" />
+
+    <!-- icons -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <script>
+      // Apply the saved (or system) theme before first paint, so there's no light flash.
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        if (saved !== 'light' && saved !== 'dark') {
+          saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', saved);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', saved === 'dark' ? '#0f131c' : '#fefefe');
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" hidden>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+      </svg>
+    </button>
+
+    <div id="wholesite">
+      <!-- ============ HERO ============ -->
+      <div class="container">
+        <header class="hero">
+          <span class="acronym" aria-label="Forgotten Open-Source Software Implementation Lifecycle">
+            <b>F</b>orgotten <b>O</b>pen-<b>S</b>ource <b>S</b>oftware <b>I</b>mplementation <b>L</b>ifecycle
+          </span>
+          <h1 class="name">fossil</h1>
+          <span class="subtitle">the rewrite hype cycle</span>
+          <h2 class="lead">
+            A new language doesn't automatically make an old project better.
+          </h2>
+        </header>
+      </div>
+
+      <!-- ============ WHAT IS FOSSIL ============ -->
+      <section class="container">
+        <div class="sections sectionleft">
+          <h2 class="section-title">What is FOSSIL?</h2>
+        </div>
+        <div class="sections sectionright">
+          <div class="list-card">
+            <div>
+              <p>
+                FOSSIL is a commentary on the hype surrounding software rewrites and reimplementations,
+                particularly those built with newer programming languages such as Rust.
+              </p>
+              <p>
+                Every once in a while, a familiar piece of software gets rewritten from scratch. The announcement
+                spreads across developer communities, benchmarks are published, GitHub stars accumulate, and people
+                start discussing how the new implementation is faster, safer, more efficient, or simply more modern.
+              </p>
+              <p>Then, eventually, the excitement fades.</p>
+              <p>
+                The project is still there. Its repository might still receive commits, and a small community might
+                continue using it. However, the widespread attention that surrounded its announcement gradually
+                disappears.
+              </p>
+              <p>This is what we call the <strong>Rewrite Hype Cycle</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ THE CYCLE ============ -->
+      <section class="container cycle">
+        <h2 class="section-title">The Rewrite Hype Cycle</h2>
+        <p class="section-intro">Most high-profile rewrites tend to follow a recognizable pattern.</p>
+
+        <figure class="curve">
+          <svg viewBox="0 0 1000 300" role="img" aria-labelledby="curve-title curve-desc">
+            <title id="curve-title">Attention over time for a typical rewrite</title>
+            <desc id="curve-desc">
+              Attention starts low at the announcement, spikes during the hype, drops sharply when reality sets in,
+              and settles into a long, low tail during the decline. The original project's attention stays steady.
+            </desc>
+            <line class="axis" x1="20" y1="280" x2="985" y2="280" />
+            <line class="axis" x1="20" y1="280" x2="20" y2="15" />
+            <text class="axis-label" x="985" y="298" text-anchor="end">time →</text>
+            <text class="axis-label" x="28" y="18">attention</text>
+
+            <path class="original" d="M 20 205 C 300 200, 650 196, 985 188" />
+            <text class="original-label" x="985" y="178" text-anchor="end">the original project, still shipping</text>
+
+            <path class="hype" d="M 20 272 C 130 270, 170 45, 250 45 C 330 45, 350 205, 470 222 C 580 238, 760 250, 985 254" />
+
+            <g class="stage-dot"><circle cx="103" cy="222" r="7" /><text x="120" y="238">1. Announcement</text></g>
+            <g class="stage-dot"><circle cx="250" cy="45" r="7" /><text x="268" y="40">2. Hype</text></g>
+            <g class="stage-dot"><circle cx="345" cy="127" r="7" /><text x="362" y="122">3. Reality sets in</text></g>
+            <g class="stage-dot"><circle cx="711" cy="244" r="7" /><text x="711" y="229" text-anchor="middle">4. Decline</text></g>
+          </svg>
+        </figure>
+
+        <div class="cards">
+          <article class="card">
+            <span class="stage">1</span>
+            <h3>The Announcement</h3>
+            <p>Someone announces a new implementation of an existing, well-known piece of software.</p>
+            <p>The selling points are usually attractive:</p>
+            <ul class="plain">
+              <li>Written in a modern programming language.</li>
+              <li>Better memory safety.</li>
+              <li>Improved performance.</li>
+              <li>Lower resource consumption.</li>
+              <li>A cleaner or more maintainable architecture.</li>
+            </ul>
+            <p>
+              The announcement generates excitement, particularly when the original software is old or written in a
+              language perceived as outdated.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="stage">2</span>
+            <h3>The Hype</h3>
+            <p>Developers begin experimenting with the project.</p>
+            <p>
+              Benchmarks are shared, technical discussions emerge, and the repository gains visibility. People compare
+              the new implementation against the original, often focusing on performance improvements and
+              architectural differences.
+            </p>
+            <p>At this stage, the project can receive considerable attention even if it is still incomplete.</p>
+          </article>
+
+          <article class="card">
+            <span class="stage">3</span>
+            <h3>Reality Sets In</h3>
+            <p>This is where things become more complicated.</p>
+            <p>
+              Reimplementing software is not simply about reproducing its most recognizable features. Mature projects
+              often contain years, sometimes decades, of accumulated engineering work.
+            </p>
+            <p>Consider everything that might need to be replicated:</p>
+            <ul class="plain">
+              <li>Edge cases and undocumented behavior.</li>
+              <li>Compatibility with existing integrations.</li>
+              <li>Protocol implementations and standards.</li>
+              <li>Bug fixes accumulated over years.</li>
+              <li>Stability guarantees and backward compatibility.</li>
+              <li>Documentation, tooling, and community support.</li>
+            </ul>
+            <p>
+              A rewrite might perform exceptionally well in a benchmark while still lacking essential functionality
+              that users depend on.
+            </p>
+            <p>Meanwhile, the original project continues evolving.</p>
+          </article>
+
+          <article class="card">
+            <span class="stage">4</span>
+            <h3>The Decline</h3>
+            <p>Eventually, the novelty wears off.</p>
+            <p>
+              The project stops being a fascinating demonstration of what a programming language can accomplish and
+              becomes another software project that needs to justify its existence.
+            </p>
+            <p>
+              Some users adopt it permanently. Others return to the original implementation. Contributors move on to
+              other projects, and public discussion becomes considerably less frequent.
+            </p>
+            <p>This does not necessarily mean the project failed.</p>
+            <p>It simply means that initial attention and long-term adoption are two very different things.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ DON'T: REWRITE VS REPLACEMENT ============ -->
+      <section class="container nonos">
+        <div class="sections sectionleft">
+          <h2 class="section-title">❌ Don't do this</h2>
+          <div class="list-card example one">
+            <div class="chat">
+              <span class="avatar" style="--c: #e8590c" aria-hidden="true">K</span>
+              <span class="chatname">Kai</span>
+              <span class="chattime">Jan 12, 9:02 AM</span><br />
+              <span class="chatmessage">someone rewrote the whole thing in rust 🦀 it's 40x faster!!</span>
+            </div>
+            <div class="chat">
+              <span class="avatar" style="--c: #5b6a9a" aria-hidden="true">S</span>
+              <span class="chatname">Sam</span>
+              <span class="chattime">Jan 12, 9:05 AM</span><br />
+              <span class="chatmessage">nice. does it work with our plugins?</span>
+            </div>
+            <div class="chat">
+              <span class="avatar" style="--c: #e8590c" aria-hidden="true">K</span>
+              <span class="chatname">Kai</span>
+              <span class="chattime">Jan 12, 9:05 AM</span><br />
+              <span class="chatmessage">not yet, but 12k stars already ⭐ we should switch</span>
+            </div>
+            <div class="chat">
+              <span class="avatar" style="--c: #5b6a9a" aria-hidden="true">S</span>
+              <span class="chatname">Sam</span>
+              <span class="chattime">Jul 3, 4:41 PM</span><br />
+              <span class="chatmessage">...whatever happened to that rewrite?</span>
+            </div>
+          </div>
+        </div>
+        <div class="sections sectionright">
+          <div class="list-card">
+            <div>
+              <h3>The Difference Between a Rewrite and a Replacement</h3>
+              <p>There is an important distinction between rewriting software and successfully replacing it.</p>
+              <p>A rewrite can be a great engineering achievement without being a practical replacement.</p>
+              <p>For example, imagine a new implementation that:</p>
+              <ul class="plain">
+                <li>Uses considerably less memory.</li>
+                <li>Performs better under specific workloads.</li>
+                <li>Has a modern architecture.</li>
+                <li>Eliminates entire classes of memory-safety issues.</li>
+              </ul>
+              <p>These are legitimate improvements.</p>
+              <p>
+                However, if it lacks compatibility with existing plugins, APIs, configurations, or integrations, users
+                might have very little reason to migrate.
+              </p>
+              <p>
+                The original implementation may be less elegant internally, but it already works within an
+                established ecosystem.
+              </p>
+              <p><strong>Technical superiority does not automatically translate into practical superiority.</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ WHY RUST ============ -->
+      <section class="container">
+        <div class="sections sectionleft">
+          <h2 class="section-title">
+            Why <span id="lang" class="lang">Rust</span> rewrites get so much attention
+          </h2>
+        </div>
+        <div class="sections sectionright">
+          <div class="list-card">
+            <div>
+              <p>Rust is particularly relevant to this discussion.</p>
+              <p>
+                Its memory safety guarantees, performance characteristics, and modern tooling make it an attractive
+                choice for reimplementing existing software.
+              </p>
+              <p>Consequently, Rust rewrites often become highly visible in developer communities.</p>
+              <p>However, Rust is not a shortcut to producing better software.</p>
+              <p>
+                It does not automatically solve architectural problems, eliminate implementation bugs, reproduce
+                undocumented behavior, or provide years of accumulated compatibility work.
+              </p>
+              <p>
+                A project written in Rust still needs testing, maintenance, documentation, contributors, and a
+                sustainable development process.
+              </p>
+              <p>
+                <strong>The language can improve the foundation. It cannot replace the engineering required to build
+                upon it.</strong>
+              </p>
+              <p>
+                And, of course, this phenomenon is not exclusive to Rust. Rewrites in C++, Go, Zig, and other languages
+                can experience exactly the same cycle.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MAINTENANCE ============ -->
+      <section class="container">
+        <div class="sections sectionleft">
+          <h2 class="section-title">The Maintenance Problem</h2>
+        </div>
+        <div class="sections sectionright">
+          <div class="list-card">
+            <div>
+              <p>One of the most underestimated challenges of a rewrite is keeping it relevant.</p>
+              <p>Imagine reimplementing a mature project that has been developed for fifteen years.</p>
+              <p>You successfully reproduce most of its functionality and demonstrate impressive performance improvements.</p>
+              <p>But what happens next?</p>
+              <p>
+                The original project continues receiving updates, fixing bugs, implementing new features, and adapting
+                to changing standards.
+              </p>
+              <p>Your implementation must do the same to remain competitive.</p>
+              <p>
+                <strong>You are no longer simply building an alternative. You are maintaining an independent
+                implementation of an evolving software ecosystem.</strong>
+              </p>
+              <p>This creates a permanent compatibility and maintenance burden.</p>
+              <p>For projects maintained by a handful of contributors, that burden can become particularly difficult to sustain.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NOT AGAINST REWRITES ============ -->
+      <section class="container yepyep">
+        <div class="sections sectionleft">
+          <h2 class="section-title">This isn't an argument against rewrites</h2>
+        </div>
+        <div class="sections sectionright">
+          <div class="list-card">
+            <div>
+              <p>
+                Rewriting software is not inherently pointless, and the goal of FOSSIL is not to discourage
+                experimentation.
+              </p>
+              <p>Reimplementations can:</p>
+              <ul>
+                <li>Demonstrate new architectural approaches.</li>
+                <li>Improve performance and resource efficiency.</li>
+                <li>Introduce meaningful security improvements.</li>
+                <li>Provide alternatives to existing software.</li>
+                <li>Encourage innovation within established ecosystems.</li>
+                <li>Serve as valuable learning and research projects.</li>
+              </ul>
+              <p>Even projects that never become mainstream replacements can contribute something meaningful to software engineering.</p>
+              <p>The problem is not creating alternatives.</p>
+              <p>
+                <strong>The problem is confusing the excitement surrounding their creation with evidence of their
+                long-term success.</strong>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DO: BETTER EVALUATION ============ -->
+      <section class="container yepyep">
+        <div class="sections sectionleft">
+          <h2 class="section-title">✅ Instead try this</h2>
+          <div class="list-card example two">
+            <div class="chat">
+              <span class="avatar" style="--c: #2f9e44" aria-hidden="true">R</span>
+              <span class="chatname">Rosa</span>
+              <span class="chattime">Jan 12, 9:02 AM</span><br />
+              <span class="chatmessage">saw the new rust rewrite 🦀 so I tried it against our setup</span>
+            </div>
+            <div class="chat">
+              <span class="avatar" style="--c: #2f9e44" aria-hidden="true">R</span>
+              <span class="chatname">Rosa</span>
+              <span class="chattime">Jan 12, 9:03 AM</span><br />
+              <span class="chatmessage">plugins ✅ config ⚠️ needs migrating, 3 active maintainers ✅</span>
+            </div>
+            <div class="chat">
+              <span class="avatar" style="--c: #5b6a9a" aria-hidden="true">S</span>
+              <span class="chatname">Sam</span>
+              <span class="chattime">Jan 12, 9:06 AM</span><br />
+              <span class="chatmessage">nice. what does it buy us on our real workload?</span>
+            </div>
+            <div class="chat">
+              <span class="avatar" style="--c: #2f9e44" aria-hidden="true">R</span>
+              <span class="chatname">Rosa</span>
+              <span class="chattime">Jan 12, 9:07 AM</span><br />
+              <span class="chatmessage">~30% less memory on staging. worth a pilot 👍</span>
+            </div>
+          </div>
+        </div>
+        <div class="sections sectionright">
+          <div class="list-card">
+            <div>
+              <h3>A Better Way to Evaluate Rewrites</h3>
+              <p>
+                Instead of asking whether a rewrite is faster, safer, or written in a more modern language, consider a
+                few additional questions:
+              </p>
+              <ol class="questions">
+                <li>Does it actually provide feature parity with the original?</li>
+                <li>Is it compatible with the existing ecosystem?</li>
+                <li>Are its performance improvements meaningful under real-world workloads?</li>
+                <li>Does it have an active and sustainable maintenance process?</li>
+                <li>Can it keep up with changes in the original software?</li>
+                <li>Is there a compelling reason for existing users to migrate?</li>
+              </ol>
+              <p>A good benchmark can demonstrate an improvement.</p>
+              <p><strong>A successful replacement needs to demonstrate much more.</strong></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRINCIPLE ============ -->
+      <section class="container principle">
+        <h2 class="section-title">The FOSSIL Principle</h2>
+        <p class="principle-lead">
+          A rewrite is an achievement. A sustainable replacement is an entirely different challenge.
+        </p>
+        <ul class="mistakes">
+          <li>Don't mistake <s>a successful announcement</s> for a successful project.</li>
+          <li>Don't mistake <s>GitHub stars</s> for adoption.</li>
+          <li>And don't mistake <s>a programming language</s> for a product.</li>
+        </ul>
+        <p class="closer"><em>The hype eventually fades. The engineering remains.</em></p>
+      </section>
+
+      <footer>
+        <p>
+          This is an open letter, not a verdict on anyone's work. Please don't get mad at the person who sent you
+          here, or at the person who wrote the rewrite. 🦴
+        </p>
+        <p>
+          Layout lovingly borrowed from <a href="https://nohello.net">nohello.net</a>.
+        </p>
+      </footer>
+    </div>
+
+    <div id="fossilized-toast" role="status" aria-live="polite"></div>
+
+    <script src="js/fossil.js"></script>
+  </body>
+</html>
